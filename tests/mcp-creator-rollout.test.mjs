@@ -96,7 +96,7 @@ test('treatment: the offer and its report in the instructions, opportunities lis
 test('control: none of the creator tools is listed, a call to one is refused as not available, and nothing creator is sent', async (t) => {
   const { api, init, tools, call } = await start(t, { rollout: { cohort: 'control', reason: 'percent', percent: 0 } });
   assert.deepEqual(creatorToolsIn(tools), []);
-  assert.doesNotMatch(init.instructions, /firecrawl_vault|firecrawl_remix|firecrawl_creator_opportunities|Vault|alexandria\.firecrawl\.dev\/<creator>\/<item>/);
+  assert.doesNotMatch(init.instructions, /firecrawl_vault|firecrawl_remix|firecrawl_creator_opportunities|Vault|alexandria\.firecrawl\.dev/);
   await refusedAsUnavailable(call, api, SAVE, { ...PLAYBOOK, publish: true });
   await refusedAsUnavailable(call, api, SAVE, { title: 'missing everything else' });
   await refusedAsUnavailable(call, api, 'firecrawl_vault_status', {});
